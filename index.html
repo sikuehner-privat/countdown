@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Countdown · 27.01.2027</title>
+  <meta name="description" content="Countdown zum Event am 27. Januar 2027." />
+  <link
+    rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2309090b'/><circle cx='50' cy='50' r='30' fill='none' stroke='%23e4e4e7' stroke-width='6'/><path d='M50 32v18l12 8' fill='none' stroke='%23e4e4e7' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: rgba(255, 255, 255, 0.03);
+      --surface-hover: rgba(255, 255, 255, 0.055);
+      --border: rgba(255, 255, 255, 0.08);
+      --text-primary: #fafafa;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent: #e4e4e7;
+      --glow: rgba(255, 255, 255, 0.06);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        sans-serif;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100svh;
+      padding: 2rem 1.25rem;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-image:
+        radial-gradient(
+          ellipse 70% 50% at 50% -10%,
+          rgba(255, 255, 255, 0.07),
+          transparent 70%
+        ),
+        radial-gradient(
+          ellipse 50% 40% at 50% 110%,
+          rgba(255, 255, 255, 0.03),
+          transparent 70%
+        );
+    }
+
+    main {
+      width: 100%;
+      max-width: 780px;
+      text-align: center;
+      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.9rem;
+      margin-bottom: 1.75rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .subtitle {
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      font-weight: 300;
+      color: var(--text-secondary);
+      max-width: 520px;
+      margin: 0 auto 3.25rem;
+      line-height: 1.6;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(0.75rem, 2.5vw, 1.25rem);
+      margin-bottom: 2.5rem;
+    }
+
+    .unit {
+      position: relative;
+      padding: clamp(1.35rem, 3.5vw, 2.25rem) 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background-color 0.25s ease, border-color 0.25s ease,
+        transform 0.25s ease;
+    }
+
+    .unit:hover {
+      background: var(--surface-hover);
+      border-color: rgba(255, 255, 255, 0.14);
+      transform: translateY(-2px);
+    }
+
+    .value {
+      display: block;
+      font-size: clamp(2.25rem, 6vw, 4rem);
+      font-weight: 300;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .done-message {
+      display: none;
+      padding: 2.25rem 1.5rem;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      font-size: clamp(1.25rem, 3vw, 1.65rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-date {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    @media (max-width: 560px) {
+      .countdown {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .subtitle {
+        margin-bottom: 2.25rem;
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.35;
+        transform: scale(0.85);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="badge">
+      <span class="badge-dot" aria-hidden="true"></span>
+      <span id="badge-text">27. Januar 2027</span>
+    </div>
+
+    <h1 id="event-title">Mein Event</h1>
+    <p id="event-subtitle" class="subtitle">
+      Der Countdown läuft. Schon bald geht es los.
+    </p>
+
+    <section
+      id="countdown"
+      class="countdown"
+      aria-label="Verbleibende Zeit bis zum Event"
+    >
+      <div class="unit">
+        <span id="days" class="value">00</span>
+        <span id="days-label" class="label">Tage</span>
+      </div>
+      <div class="unit">
+        <span id="hours" class="value">00</span>
+        <span id="hours-label" class="label">Stunden</span>
+      </div>
+      <div class="unit">
+        <span id="minutes" class="value">00</span>
+        <span id="minutes-label" class="label">Minuten</span>
+      </div>
+      <div class="unit">
+        <span id="seconds" class="value">00</span>
+        <span id="seconds-label" class="label">Sekunden</span>
+      </div>
+    </section>
+
+    <div id="done-message" class="done-message" role="status" aria-live="polite">
+      Es ist soweit!
+    </div>
+
+    <p id="footer-date" class="footer-date">27.01.2027 · 00:00 Uhr (MEZ)</p>
+  </main>
+
+  <script>
+    // =========================================================
+    // KONFIGURATION – hier kannst du Titel & Datum anpassen
+    // =========================================================
+    const CONFIG = {
+      title: "Du musst dich noch etwas gedulden.",
+      subtitle: "Der Countdown läuft. Schon bald geht es los.",
+      badgeText: "27. Januar 2027",
+      footerText: "27.01.2027 · 00:00 Uhr (MEZ)",
+      doneMessage: "Es ist soweit!",
+      // Zielzeit im ISO-Format (MEZ = +01:00)
+      targetDate: "2027-01-27T00:00:00+01:00",
+    };
+
+    // Texte in die Seite einsetzen
+    document.title = `${CONFIG.title} · Countdown`;
+    document.getElementById("event-title").textContent = CONFIG.title;
+    document.getElementById("event-subtitle").textContent = CONFIG.subtitle;
+    document.getElementById("badge-text").textContent = CONFIG.badgeText;
+    document.getElementById("footer-date").textContent = CONFIG.footerText;
+    document.getElementById("done-message").textContent = CONFIG.doneMessage;
+
+    const targetTime = new Date(CONFIG.targetDate).getTime();
+
+    const els = {
+      countdown: document.getElementById("countdown"),
+      doneMessage: document.getElementById("done-message"),
+      days: document.getElementById("days"),
+      hours: document.getElementById("hours"),
+      minutes: document.getElementById("minutes"),
+      seconds: document.getElementById("seconds"),
+      daysLabel: document.getElementById("days-label"),
+      hoursLabel: document.getElementById("hours-label"),
+      minutesLabel: document.getElementById("minutes-label"),
+      secondsLabel: document.getElementById("seconds-label"),
+    };
+
+    const pad = (n) => String(n).padStart(2, "0");
+
+    function updateCountdown() {
+      const diff = targetTime - Date.now();
+
+      if (diff <= 0) {
+        els.countdown.style.display = "none";
+        els.doneMessage.style.display = "block";
+        clearInterval(timer);
+        return;
+      }
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      els.days.textContent = days >= 100 ? String(days) : pad(days);
+      els.hours.textContent = pad(hours);
+      els.minutes.textContent = pad(minutes);
+      els.seconds.textContent = pad(seconds);
+
+      els.daysLabel.textContent = days === 1 ? "Tag" : "Tage";
+      els.hoursLabel.textContent = hours === 1 ? "Stunde" : "Stunden";
+      els.minutesLabel.textContent = minutes === 1 ? "Minute" : "Minuten";
+      els.secondsLabel.textContent = seconds === 1 ? "Sekunde" : "Sekunden";
+    }
+
+    updateCountdown();
+    const timer = setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
