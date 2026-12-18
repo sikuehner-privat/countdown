@@ -1,21 +1,10 @@
-# Event-Countdown (27.01.2027)
+# Countdown
 
 Eine minimalistische, dunkle Countdown-Website für GitHub Pages — ohne Frameworks oder Build-Schritt.
 
 ## Anpassen
 
-Öffne `index.html` und passe den `CONFIG`-Block im `<script>`-Bereich an:
-
-```js
-const CONFIG = {
-  title: "Mein Event",
-  subtitle: "Der Countdown läuft. Schon bald geht es los.",
-  badgeText: "27. Januar 2027",
-  footerText: "27.01.2027 · 00:00 Uhr (MEZ)",
-  doneMessage: "Es ist soweit!",
-  targetDate: "2027-01-27T00:00:00+01:00",
-};
-```
+Öffne `index.html` und passe den `CONFIG`-Block im `<script>`-Bereich an (`title`, `subtitle`, `badgeText`, `doneMessage` und `targetTimestamp`).
 
 ## Veröffentlichen auf GitHub Pages
 

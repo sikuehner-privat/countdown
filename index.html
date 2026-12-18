@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Countdown · 27.01.2027</title>
-  <meta name="description" content="Countdown zum Event am 27. Januar 2027." />
+  <title>Countdown</title>
+  <meta name="description" content="Der Countdown läuft." />
   <link
     rel="icon"
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2309090b'/><circle cx='50' cy='50' r='30' fill='none' stroke='%23e4e4e7' stroke-width='6'/><path d='M50 32v18l12 8' fill='none' stroke='%23e4e4e7' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/></svg>"
@@ -121,7 +121,6 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: clamp(0.75rem, 2.5vw, 1.25rem);
-      margin-bottom: 2.5rem;
     }
 
     .unit {
@@ -172,13 +171,6 @@
       font-weight: 400;
       letter-spacing: -0.02em;
       color: var(--text-primary);
-      margin-bottom: 2.5rem;
-    }
-
-    .footer-date {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      letter-spacing: 0.02em;
     }
 
     @media (max-width: 560px) {
@@ -219,10 +211,10 @@
   <main>
     <div class="badge">
       <span class="badge-dot" aria-hidden="true"></span>
-      <span id="badge-text">27. Januar 2027</span>
+      <span id="badge-text">Demnächst</span>
     </div>
 
-    <h1 id="event-title">Mein Event</h1>
+    <h1 id="event-title">Du musst dich noch etwas gedulden.</h1>
     <p id="event-subtitle" class="subtitle">
       Der Countdown läuft. Schon bald geht es los.
     </p>
@@ -230,7 +222,7 @@
     <section
       id="countdown"
       class="countdown"
-      aria-label="Verbleibende Zeit bis zum Event"
+      aria-label="Verbleibende Zeit"
     >
       <div class="unit">
         <span id="days" class="value">00</span>
@@ -253,22 +245,18 @@
     <div id="done-message" class="done-message" role="status" aria-live="polite">
       Es ist soweit!
     </div>
-
-    <p id="footer-date" class="footer-date">27.01.2027 · 00:00 Uhr (MEZ)</p>
   </main>
 
   <script>
     // =========================================================
-    // KONFIGURATION – hier kannst du Titel & Datum anpassen
+    // KONFIGURATION – hier kannst du Titel & Texte anpassen
     // =========================================================
     const CONFIG = {
       title: "Du musst dich noch etwas gedulden.",
       subtitle: "Der Countdown läuft. Schon bald geht es los.",
-      badgeText: "27. Januar 2027",
-      footerText: "27.01.2027 · 00:00 Uhr (MEZ)",
+      badgeText: "Demnächst",
       doneMessage: "Es ist soweit!",
-      // Zielzeit im ISO-Format (MEZ = +01:00)
-      targetDate: "2027-01-27T00:00:00+01:00",
+      targetTimestamp: 1801004400000,
     };
 
     // Texte in die Seite einsetzen
@@ -276,10 +264,9 @@
     document.getElementById("event-title").textContent = CONFIG.title;
     document.getElementById("event-subtitle").textContent = CONFIG.subtitle;
     document.getElementById("badge-text").textContent = CONFIG.badgeText;
-    document.getElementById("footer-date").textContent = CONFIG.footerText;
     document.getElementById("done-message").textContent = CONFIG.doneMessage;
 
-    const targetTime = new Date(CONFIG.targetDate).getTime();
+    const targetTime = CONFIG.targetTimestamp;
 
     const els = {
       countdown: document.getElementById("countdown"),
