@@ -213,22 +213,27 @@
     .clues {
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 0.9rem;
     }
 
     .clue-card {
       background: var(--surface-elevated);
       border: 1px solid var(--border-strong);
       border-radius: 18px;
-      padding: clamp(1.25rem, 3vw, 1.75rem);
+      padding: clamp(1.25rem, 3vw, 1.7rem);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
+    }
+
+    .clue-card.latest {
+      border-color: var(--clue-accent-border);
+      box-shadow: 0 0 0 1px rgba(229, 192, 123, 0.08);
     }
 
     .clue-card.locked {
       background: rgba(255, 255, 255, 0.015);
       border: 1px dashed rgba(255, 255, 255, 0.1);
-      padding: 1.15rem clamp(1.25rem, 3vw, 1.75rem);
+      padding: 1rem clamp(1.25rem, 3vw, 1.7rem);
     }
 
     .clue-meta {
@@ -236,11 +241,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.55rem;
     }
 
     .clue-card.locked .clue-meta {
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.25rem;
     }
 
     .clue-number {
@@ -277,18 +282,18 @@
     }
 
     .clue-heading {
-      font-size: clamp(1.1rem, 2.4vw, 1.28rem);
+      font-size: clamp(1.08rem, 2.4vw, 1.25rem);
       font-weight: 500;
       letter-spacing: -0.02em;
       color: var(--text-primary);
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
     }
 
     .clue-points {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
+      gap: 0.8rem;
     }
 
     .clue-points li {
@@ -305,7 +310,7 @@
     }
 
     .locked-note {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
       font-weight: 300;
     }
@@ -357,7 +362,7 @@
 
     <h1 id="event-title">Du musst dich noch etwas gedulden.</h1>
     <p id="event-subtitle" class="subtitle">
-      Der Countdown läuft. Nach und nach tauchen neue Indizien auf.
+      Der Countdown läuft. Jede Woche taucht ein neues Indiz auf.
     </p>
 
     <section
@@ -390,12 +395,12 @@
     <section class="dossier" aria-label="Fallakte und Indizien">
       <div class="dossier-header">
         <h2 class="dossier-title">Fallakte · Indizien</h2>
-        <span class="dossier-progress">1 / 3 freigeschaltet</span>
+        <span class="dossier-progress">1 / 5 freigeschaltet</span>
       </div>
 
       <div class="clues">
         <!-- INDIZ #01 -->
-        <article class="clue-card">
+        <article class="clue-card latest">
           <div class="clue-meta">
             <span class="clue-number">Indiz #01</span>
             <span class="clue-status unlocked">
@@ -406,7 +411,7 @@
               Freigeschaltet
             </span>
           </div>
-          <h3 class="clue-heading">Die Abreise</h3>
+          <h3 class="clue-heading">Der Auftakt</h3>
           <ul class="clue-points">
             <li>
               <strong>Aktennotiz:</strong> Der Tag beginnt nicht überstürzt,
@@ -414,14 +419,8 @@
               und ohne Wecker-Hektik.
             </li>
             <li>
-              <strong>Spur:</strong> Danach setzt sich der Fluchtwagen in
-              Bewegung. Eine Rückkehr am selben Abend ist laut Akte
-              ausgeschlossen.
-            </li>
-            <li>
-              <strong>Ausschlussverfahren:</strong> Abendgarderobe und
-              Wanderschuhe werden am Tatort nicht benötigt – Platz für eine
-              Übernachtungstasche hingegen schon.
+              <strong>Spur:</strong> Erst danach setzt sich der Fluchtwagen in
+              Bewegung. Wohin die Reise geht, bleibt vorerst unter Verschluss.
             </li>
           </ul>
         </article>
@@ -438,15 +437,43 @@
               Versiegelt
             </span>
           </div>
-          <p class="locked-note">
-            Die nächste Spur wird zu gegebener Zeit freigegeben …
-          </p>
+          <p class="locked-note">Die nächste Spur wird bald freigegeben …</p>
         </article>
 
         <!-- INDIZ #03 (VERSIEGELT) -->
         <article class="clue-card locked" aria-label="Indiz 3 versiegelt">
           <div class="clue-meta">
             <span class="clue-number">Indiz #03</span>
+            <span class="clue-status">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              Versiegelt
+            </span>
+          </div>
+          <p class="locked-note">Bleibt noch unter Verschluss …</p>
+        </article>
+
+        <!-- INDIZ #04 (VERSIEGELT) -->
+        <article class="clue-card locked" aria-label="Indiz 4 versiegelt">
+          <div class="clue-meta">
+            <span class="clue-number">Indiz #04</span>
+            <span class="clue-status">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              Versiegelt
+            </span>
+          </div>
+          <p class="locked-note">Bleibt noch unter Verschluss …</p>
+        </article>
+
+        <!-- INDIZ #05 (VERSIEGELT) -->
+        <article class="clue-card locked" aria-label="Indiz 5 versiegelt">
+          <div class="clue-meta">
+            <span class="clue-number">Indiz #05</span>
             <span class="clue-status">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
@@ -464,12 +491,9 @@
   </main>
 
   <script>
-    // =========================================================
-    // KONFIGURATION – hier kannst du Titel & Texte anpassen
-    // =========================================================
     const CONFIG = {
       title: "Du musst dich noch etwas gedulden.",
-      subtitle: "Der Countdown läuft. Nach und nach tauchen neue Indizien auf.",
+      subtitle: "Der Countdown läuft. Jede Woche taucht ein neues Indiz auf.",
       badgeText: "Fallakte aktiv",
       doneMessage: "Es ist soweit!",
       targetTimestamp: 1801004400000,
